@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLust</title>
+</head>
+<body> 
+      <h3>Edit Your Post</h3>
+      <form method="POST" action="/listings/<%=dataa.id%>/edit?_method=PUT">
+          <p> Title: </p>
+           <input name="listing[title]" type="text" value="<%= dataa.title %>">
+            <br/>
+          <p> description: </p>
+          <textarea name="listing[description]" type="text" > <%= dataa.description %></textarea>
+               <br/>
+          <p> image: </p>
+           <input name="listing[image]" type="text"value="<%=dataa.image %>">
+            <br/>
+          <p> url: </p>
+           <input name="listing[url]" type="text" value="<%=dataa.url%>">
+             <br/>
+          <p> price:  </p>
+           <input name="listing[price]" type="number"value="<%=dataa.price %>">
+            <br/>
+          <p> location: </p>
+           <input name="listing[location]" type="text"value="<%=dataa.location %>">
+             <br/>
+          <p> country:  </p>
+           <input name="listing[country]" type="text"value="<%=dataa.country %>">
+             <br/>
+             <br/>
+          <button>Edit</button>
+      </form>
+</body>
+</html>
+

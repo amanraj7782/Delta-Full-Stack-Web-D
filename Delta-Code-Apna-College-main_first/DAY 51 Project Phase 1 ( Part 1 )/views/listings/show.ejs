@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLust</title>
+</head>
+<body>
+     <h3>Listing Details :</h3>
+     <ul>
+        <li> <%= listing.title %></li>
+        <li> <%= listing.description %></li>
+        <!-- toLocalString to convert the number with comas -->
+         <li>&#8377; <%= listing.price ? listing.price.toLocaleString("en-IN") : "0" %></li>
+         <li> <%=listing.url%></li>
+        <li> <%= listing.location %></li>
+        <li> <%= listing.country %></li>
+        <li> <%= listing.image %></li>
+     </ul>
+       <!-- adding edit function -->
+          <form method="GET" action="/listings/<%= listing._id %>/edit">
+              <button>
+                   Edit This Listing
+              </button>
+          </form>
+        <!-- adding delete function -->
+         <form method="POST" action="/listings/<%= listing._id %>/delete?_method=DELETE">
+              <button>
+                   Delete This Listing
+              </button>
+          </form>
+      
+</body>
+</html>
