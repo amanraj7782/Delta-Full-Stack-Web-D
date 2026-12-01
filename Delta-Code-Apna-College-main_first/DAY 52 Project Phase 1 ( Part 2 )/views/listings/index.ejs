@@ -1,0 +1,48 @@
+ <!-- part of second project part b -->
+<!-- using boilerplat code here  -->
+  <%  layout("./layouts/boilerplate.ejs") -%>
+ <body>
+      <h3>All Listings</h3>
+      
+      <!-- // we will do it by navbar -->
+       <!-- <form method="GET"action="/listings/new">
+           <button>
+              Create New Listing
+           </button>
+       </form> -->
+
+      <!-- // creating card using bootstrap -->
+       <!-- //to put the cards in single row of 3 we will make row class to apply felx -->
+         <!-- here we can change max post to be shown  -->
+        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+
+               <%   for(let listing of alllistings){  %>
+                   <!-- creating on click (post) open detail feature  -->
+                    <a  href="/listings/<%=listing.id %>" class="listing-link">
+
+                     <!-- // these are normal photos post now using a. tag above clicable feature is created -->
+                       <div class="card col">
+                         <img src="<%=listing.image.url %>" 
+                            class="card-img" 
+                            alt="listing_image"
+                            style="height:20rem">
+                           
+                            <!-- to write over image or display over image anything we are using class of bootstrap  -->
+                             <div class="card-img-overlay"></div>
+
+                         <div class="card-body">
+                           <p class="card-text fg-2">
+                           <b>   <%= listing.title %>  </b>
+                             <br/>
+                             &#8377;   <%=  listing.price.toLocaleString("en-IN") %> / Night
+                           </p>
+                         </div>
+                    </div>
+
+                   </a>
+               <%  }   %>
+            
+
+        </div>
+     
+ </body>

@@ -1,0 +1,54 @@
+  <!-- connecting to the boilder plate code  -->
+   <% layout("./layouts/boilerplate.ejs") -%>
+
+    <div class="row mt-3">
+      <div class=" col-8 offset-2" >
+
+      <h3><b>  Edit Your Listing  </b></h3>
+      <form method="POST" action="/listings/<%=dataa.id%>/edit?_method=PUT">
+        
+        <div  class="mb-3"> 
+             <label for="title" class="from-label"> Title</label>
+             <input name="listing[title]" class="form-control" type="text" value="<%= dataa.title %> " >
+          </div>
+
+           
+
+          <div class="mb-3"> 
+              <label for="description" class="from-label"> Description</label>
+              <textarea name="listing[description]" class="form-control" type="text" > <%= dataa.description %></textarea>
+          </div>
+
+          
+
+          <div class="mb-3"> 
+               <label for="image" class="from-label"> Image Link</label>
+               <input name="listing[image][url]" class="form-control"type="text"value="<%=dataa.image.url %>">
+          </div>
+           
+        <div class="row">
+
+          <div class="mb-3 col-md-4"> 
+               <label for="price" class="from-label"> Price</label>
+               <input name="listing[price]"class="form-control" type="number"value="<%=dataa.price %>">
+          </div>
+     
+
+          <div class="mb-3 col-md-8"> 
+               <label for="country" class="from-label"> Country</label>
+               <input name="listing[country]" class="form-control" type="text"value="<%=dataa.country %>">
+          </div>
+
+       </div>
+
+            <div class="mb-3"> 
+               <label for="location" class="from-label"> Location</label>
+               <input name="listing[location]" class="form-control" type="text"value="<%=dataa.location %>">
+          </div>
+       
+          <button class="btn btn-dark editbtn mt-3">Edit</button>
+      </form>
+
+     </div>
+ </div> 
+
