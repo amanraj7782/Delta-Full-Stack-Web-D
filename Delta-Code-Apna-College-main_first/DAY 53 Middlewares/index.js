@@ -1,6 +1,6 @@
 
 //                                             lecture 2 - OUR FIRST MIDDLEWARE
-/*
+
 const express = require("express") ;
 
 let app = express() ;
@@ -242,7 +242,7 @@ app.listen(port,()=>{
     console.log("app is working fine") ;
 })
 
-*/
+
 
 
 
