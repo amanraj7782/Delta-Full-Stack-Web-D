@@ -1,0 +1,114 @@
+  <!-- connecting to the boilder plate code  -->
+   <% layout("./layouts/boilerplate.ejs") -%>
+
+    <div class="row mt-3">
+      <div class=" col-8 offset-2" >
+
+      <h3><b>  Edit Your Listing  </b></h3>
+      <form method="POST" action="/listings/<%=dataa.id%>/edit?_method=PUT" novalidate class="needs-validation">
+        
+        <div  class="mb-3"> 
+             <label for="title" class="from-label"> Title</label>
+             <input name="listing[title]" class="form-control" type="text" value="<%= dataa.title %> " required>
+
+                 <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="valid-feedback">
+                     Title looks good
+                  </div>
+                <!-- // for invalid / wromg entry  -->
+                 <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="invalid-feedback">
+                     Enter Correct Title
+                  </div>             
+          </div>
+
+           
+
+          <div class="mb-3"> 
+             <label for="description" class="from-label"> Description</label>
+             <textarea name="listing[description]" class="form-control" required><%=dataa.description %></textarea>
+
+                <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="valid-feedback">
+                     Description looks good
+                  </div>
+                <!-- // for invalid / wromg entry  -->
+                 <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="invalid-feedback">
+                     Enter Correct Description
+                  </div>
+
+
+          </div>
+
+          
+
+          <div class="mb-3"> 
+               <label for="image" class="form-label"> Image Link</label>
+               <input name="listing[image][url]" class="form-control"type="text"value="<%=dataa.image.url %>" required>
+
+                       <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="valid-feedback">
+                     Image looks good
+                  </div>
+                <!-- // for invalid / wromg entry  -->
+                 <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="invalid-feedback">
+                     Enter Correct  Image
+                  </div>
+
+          </div>
+           
+        <div class="row">
+
+          <div class="mb-3 col-md-4"> 
+               <label for="price" class="form-label"> Price</label>
+               <input name="listing[price]"class="form-control" type="number"value="<%=dataa.price %>" required>
+                                 <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="valid-feedback">
+                     Price looks good
+                  </div>
+                <!-- // for invalid / wromg entry  -->
+                 <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="invalid-feedback">
+                      Price should be valid
+                  </div>
+          </div>
+     
+
+          <div class="mb-3 col-md-8"> 
+               <label for="country" class="form-label"> Country</label>
+               <input name="listing[country]" class="form-control" type="text"value="<%=dataa.country %>" required>
+                              <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="valid-feedback">
+                     Country looks good
+                  </div>
+                <!-- // for invalid / wromg entry  -->
+                 <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="invalid-feedback">
+                     Country Should be Valid
+                  </div>
+          </div>
+
+       </div>
+
+            <div class="mb-3"> 
+               <label for="location" class="form-label"> Location</label>
+               <input name="listing[location]" class="form-control" type="text"value="<%=dataa.location %>" required>
+                         <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="valid-feedback">
+                     Location looks good
+                  </div>
+                <!-- // for invalid / wromg entry  -->
+                 <!-- //div from bootstrap to show satus that title is correct or wrong  -->
+                  <div class="invalid-feedback">
+                     Location should be valid
+                  </div>
+          </div>
+       
+          <button class="btn btn-dark editbtn mt-3">Edit</button>
+      </form>
+
+     </div>
+ </div> 
+
